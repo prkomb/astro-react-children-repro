@@ -1,22 +1,25 @@
 ---
 import Box from '../components/Box.jsx';
-
-const title = "Don't panic & carry on";
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<title>experimentalReactChildren escaping</title>
+		<title>experimentalReactChildren boolean attributes</title>
 	</head>
 	<body>
 		<h2>Server only</h2>
 		<Box id="static">
-			<p title={title}>{title}</p>
-			<p>Fish&nbsp;&amp;&nbsp;chips &copy;</p>
+			<details open><summary>Summary</summary>Shown when open</details>
+			<button disabled>Disabled</button>
+			<label><input type="checkbox" checked /> Checked</label>
+			<select multiple><option>A</option><option selected>B</option></select>
 		</Box>
 
 		<h2>Hydrated with client:load</h2>
-		<Box id="island" client:load><p title={title}>{title}</p></Box>
+		<Box id="island" client:load>
+			<label><input type="checkbox" checked /> Checked</label>
+			<input value="Type here" />
+		</Box>
 	</body>
 </html>

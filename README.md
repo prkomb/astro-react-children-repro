@@ -1,6 +1,6 @@
-# `experimentalReactChildren` escapes children twice
+# `experimentalReactChildren` drops boolean attributes and locks form fields
 
-Minimal reproduction for an Astro bug: with `react({ experimentalReactChildren: true })`, text and attribute values in children passed to a React component are escaped twice during server rendering.
+Minimal reproduction for an Astro bug: with `react({ experimentalReactChildren: true })`, attributes written without a value (`open`, `disabled`, `checked`, `multiple`, `selected`) go missing from children passed to a React component, and form fields in island children stop responding after hydration.
 
 ```sh
 npm install
@@ -10,7 +10,7 @@ npm run preview
 
 Open the page:
 
-- **Server only:** the first paragraph reads `Don&#39;t panic &amp; carry on` instead of `Don't panic & carry on`, and its `title` is `Don't panic &amp; carry on`. The second reads `Fish&nbsp;&amp;&nbsp;chips &copy;` instead of `Fish & chips ©`.
-- **Hydrated with `client:load`:** the server HTML has the same text, then React logs hydration error #418 and re-renders the island on the client.
+- **Server only:** the `<details>` is closed, the button is enabled, the checkbox is unchecked, and the `<select>` is a single select with A chosen. The built HTML has none of the five attributes.
+- **Hydrated with `client:load`:** the checkbox is unchecked and cannot be checked, and typing in the text field does nothing.
 
-Setting `experimentalReactChildren: false` in `astro.config.mjs` renders both boxes correctly.
+Setting `experimentalReactChildren: false` in `astro.config.mjs` keeps every attribute, and both fields work.
